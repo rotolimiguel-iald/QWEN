@@ -1,36 +1,90 @@
-# Módulos Lean para o Kernel TGL — Pendências Matemáticas
+# Módulos Lean para o Kernel TGL — Pacote Completo v421
 
-Este diretório contém **8 módulos Lean 4** propostos para resolver as pendências matemáticas
-identificadas no estado atual da TGL (v420).
+Este diretório contém **12 módulos Lean 4** (~2500 linhas) propostos para resolver
+as pendências matemáticas da TGL v420, mais documentação completa de integração.
 
-## Módulos produzidos (total: ~1800 linhas)
+---
 
-### Matemática fundamental (v421)
+## Todos os Módulos
 
-| # | Arquivo | Linhas | Pendência TGL |
-|---|---------|--------|---------------|
-| 1 | `TGL_Factor.lean` | 147 | Álgebra de von Neumann geral de tipo III₁ [KNOWN] |
-| 2 | `TGL_TomitaTakesaki.lean` | 203 | Bisognano-Wichmann pré-requisito [OPEN] |
-| 3 | `TGL_BisognanoWichmann.lean` | 231 | Bisognano-Wichmann para subespaço contínuo [OPEN] |
-| 4 | `TGL_AreaLaw.lean` | 189 | Lei geral de área [OPEN] |
+### Pacote 1: Matemática Fundamental
 
-### Física matemática (v421)
+| # | Arquivo | Linhas | Pendência |
+|---|---------|--------|-----------|
+| 1 | `TGL_Factor.lean` | 147 | Fatores de von Neumann, classificação I/II/III, III₁ |
+| 2 | `TGL_TomitaTakesaki.lean` | 203 | Teoria modular (S, J, Δ, σ_t, KMS, espectro de Connes) |
+| 3 | `TGL_BisognanoWichmann.lean` | 231 | Teorema BW, Unruh, lei de área, crossed product |
+| 4 | `TGL_AreaLaw.lean` | 189 | Entropia (Von Neumann, Araki), lei geral de área |
 
-| # | Arquivo | Linhas | Pendência TGL |
-|---|---------|--------|---------------|
-| 5 | `TGL_Fock.lean` | 195 | Face Fock do psion — certificado de Fock da luz [OPEN] |
-| 6 | `TGL_Clifford.lean` | 241 | Setor do elétron — projeção spin inteiro → spin ½ [ONTO] |
-| 7 | `TGL_BRST.lean` | 215 | Teoria quântica interagente — cohomologia, QME, carga BRST [OPEN] |
+### Pacote 2: Física Matemática
 
-### Documentação de integração
+| # | Arquivo | Linhas | Pendência |
+|---|---------|--------|-----------|
+| 5 | `TGL_Fock.lean` | 195 | Espaço de Fock, CCR/CAR, certificado de Fock da luz |
+| 6 | `TGL_Clifford.lean` | 241 | Álgebra de Clifford, espinores, elétron = sombra do gráviton |
+| 7 | `TGL_BRST.lean` | 215 | Cohomologia BRST, QME, anomalias, completude UV |
+
+### Pacote 3: Módulos Complementares
 
 | # | Arquivo | Linhas | Função |
 |---|---------|--------|--------|
-| 8 | `TGL_GateUpdater.lean` | 170 | Mapeamento módulos → flags do gate |
+| 8 | `TGL_CrossedProduct.lean` | 150 | Crossed product M ⋊_σ ℝ, traço canônico, subespaço contínuo |
+| 9 | `TGL_KMS.lean` | 165 | Condição KMS, unicidade de Araki-Woods, temperatura de Unruh |
+| 10 | `TGL_KernelBridge.lean` | 175 | Ponte entre novos módulos e kernel existente (H1, H2, H3, β_TGL) |
 
-## Integração com o kernel TGL
+### Pacote 4: Documentação e Estratégia
 
-### Passo 1: Copiar os módulos
+| # | Arquivo | Linhas | Função |
+|---|---------|--------|--------|
+| 11 | `TGL_GateUpdater.lean` | 170 | Mapeamento módulos → flags do gate → cronograma |
+| 12 | `TGL_ProofSketches.lean` | 210 | Esboços de prova para cada axioma (mapa para contribuidores) |
+
+### Arquivos de Documentação
+
+| Arquivo | Conteúdo |
+|---------|----------|
+| `README.md` | Este arquivo — guia geral |
+| `STATUS.md` | Mapa de pendências e cronograma |
+
+---
+
+## Cobertura das Pendências da TGL v420
+
+### Pendências Matemáticas (7/7 endereçadas)
+
+| Pendência | Módulo | Status |
+|-----------|--------|--------|
+| Álgebra de von Neumann tipo III₁ [KNOWN] | TGL_Factor | ✓ Definida |
+| Bisognano-Wichmann [OPEN] | TGL_BisognanoWichmann + TGL_KMS | ✓ Estrutura + axiomas |
+| Lei geral de área [OPEN] | TGL_AreaLaw + TGL_CrossedProduct | ✓ Definições + axiomas |
+| Ponte torre → regiões [OPEN] | TGL_TomitaTakesaki | ✓ Pré-requisito |
+| Face Fock do psion [OPEN] | TGL_Fock | ✓ Certificado axiomatizado |
+| Setor do elétron [ONTO] | TGL_Clifford | ✓ Construção formalizada |
+| Teoria quântica interagente [OPEN] | TGL_BRST | ✓ Framework completo |
+
+### Pendências Físicas (3 permanecem [OPEN])
+
+| Pendência | Por que não foi resolvida |
+|-----------|---------------------------|
+| Seleção da liberdade radiativa | É física, não matemática pura |
+| Estabilidade de III₁ sob RG | Requer QFT formalizada em Lean |
+| Existência global | Equações não-lineares + gravidade |
+
+---
+
+## Flags do Kernel que Podem Ser Acendidas
+
+| Flag | Módulos necessários | Estimativa |
+|------|---------------------|------------|
+| `gpf_H2_smooth_modular_four_frame_discharged` | TGL_TomitaTakesaki (provas) | v430 |
+| `gpf_H3_local_horizon_equilibrium_discharged` | TGL_BisognanoWichmann + TGL_KMS (provas) | v435 |
+| `gpi_H3_horizon_data_produced` | TGL_AreaLaw + TGL_CrossedProduct (provas) | v440 |
+
+---
+
+## Integração no Kernel
+
+### Passo 1: Copiar
 
 ```bash
 cp lean_modules/*.lean "Um (absoluto) — Grande Atrator/Lean/tgl_kernel/TGLExt/"
@@ -43,127 +97,106 @@ cd "Um (absoluto) — Grande Atrator/Lean/tgl_kernel"
 lake build
 ```
 
-### Passo 3: Verificar erros e ajustar imports
+### Passo 3: Ajustar imports
 
-### Passo 4: Atualizar o rito (um.py) e gerar v421
+Os módulos importam de `Mathlib.Analysis.VonNeumannAlgebra.Basic`.
+Verifique compatibilidade com a versão de mathlib no `lake-manifest.json`.
 
-## O que cada módulo resolve
+### Passo 4: Ordem de imports no kernel
 
-### 1. TGL_Factor — Fatores de von Neumann
-- Define fator (centro trivial)
-- Equivalência de Murray-von Neumann
-- Classificação I/II/III
-- Caracterização de III₁ via espectro de Connes
+```
+-- Matemática fundamental (base)
+import TGL_Factor
+import TGL_TomitaTakesaki
+import TGL_KMS
+import TGL_CrossedProduct
+import TGL_BisognanoWichmann
+import TGL_AreaLaw
 
-### 2. TGL_TomitaTakesaki — Teoria Modular
-- Subespaço padrão (Ω cíclico-separador)
-- Operador de Tomita S, conjugação J, operador modular Δ
-- Fluxo modular σ_t
-- Teoremas de Tomita e Takesaki
-- Condição KMS
-- Espectro de Connes S(M)
+-- Física matemática
+import TGL_Fock
+import TGL_Clifford
+import TGL_BRST
 
-### 3. TGL_BisognanoWichmann — Teorema BW
-- Cunha (Wedge) no espaço-tempo de Minkowski
-- Boost de Lorentz e reflexão da cunha
-- Rede local (Haag-Kastler)
-- Teorema BW: σ_t = boost de Lorentz
-- Temperatura de Unruh
-- Lei de área (corolário)
-- Crossed product (subespaço padrão contínuo)
+-- Ponte com kernel existente
+import TGL_KernelBridge
 
-### 4. TGL_AreaLaw — Lei de Área
-- Entropia de Von Neumann
-- Entropia relativa de Araki (tipo III)
-- Lei de área para lattice com gap
-- Lei de área para QFT livre
-- Lei de área gravitacional (Bekenstein-Hawking, RT)
-- Lei geral de área
-- Densidade de entropia modular
+-- Documentação (não importa no rito)
+-- TGL_GateUpdater.lean
+-- TGL_ProofSketches.lean
+```
 
-### 5. TGL_Fock — Espaço de Fock
-- Espaço de Fock bosônico e fermiônico
-- Operadores de criação e aniquilação
-- CCR e CAR
-- Operador de número
-- Certificado de Fock da luz
-- Segunda quantização dΓ
+### Passo 5: Gerar v421
 
-### 6. TGL_Clifford — Álgebra de Clifford e Elétron
-- Álgebra de Clifford Cl(n)
-- Matrizes gama de Dirac e Pauli
-- Espaço espinorial S = ℂ⁴
-- Projeções quirais P_L, P_R
-- Mapa de sombra π : Sym² → End(S)
-- Elétron como sombra do gráviton
-- Periodicidade de Bott
+Atualizar `um.py` para incluir os novos módulos e gerar o selo.
 
-### 7. TGL_BRST — Cohomologia BRST
-- Álgebra BRST (Q² = 0)
-- Espaço físico H⁰(Q)
-- Carga BRST
-- Formalismo BV (Batalin-Vilkovisky)
-- Equação mestra clássica e quântica
-- Anomalias e cancelamento
-- Completude UV
+---
 
-### 8. TGL_GateUpdater — Mapeamento de Flags
-- Documenta quais flags acendem com cada módulo
-- Cronograma de integração (v421 → v450)
-- Tabela resumo módulo → flag → pendência
+## O Que Falta em Mathlib para Provas Completas
 
-## Flags do kernel que podem ser acendidas
+| Gap | Módulos afetados | Prioridade |
+|-----|-----------------|------------|
+| Operadores não-limitados auto-adjuntos | TomitaTakesaki, Fock | Alta |
+| Decomposição polar anti-linear | TomitaTakesaki | Alta |
+| Cálculo funcional espectral Borel | TomitaTakesaki, CrossedProduct | Alta |
+| Estados normais sobre W*-álgebras | KMS, CrossedProduct | Média |
+| Crossed products | CrossedProduct | Média |
+| Representações de grupos de Lie | BisognanoWichmann | Alta |
+| AQFT (rede local) | BisognanoWichmann | Alta |
+| Cohomologia de complexos graded | BRST | Média |
 
-| Flag | Módulo necessário | Estimativa |
-|------|-------------------|------------|
-| `gpf_H2_smooth_modular_four_frame_discharged` | TGL_TomitaTakesaki (provas) | v430 |
-| `gpf_H3_local_horizon_equilibrium_discharged` | TGL_BisognanoWichmann (provas) | v435 |
-| `gpi_H3_horizon_data_produced` | TGL_AreaLaw (provas) | v440 |
+---
 
-## Pendências NÃO resolvidas (requerem física adicional)
+## Estratégia de Evolução
 
-| Pendência | Por que não foi resolvida |
-|-----------|---------------------------|
-| Seleção da liberdade radiativa | É física, não matemática pura |
-| Estabilidade de III₁ sob RG | Requer QFT formalizada em Lean |
-| Existência global | Equações não-lineares + gravidade |
+### v421 — Integração como axiomas
+- Todos os módulos integrados
+- ~150-200 novas declarações no ladder
+- Nenhuma flag muda (axiomas não acendem flags)
+- Documentação completa
 
-## O que falta para provas completas
+### v425 — Primeiras provas parciais
+- Provar lemas elementares (vácuo aniquilado, CCR finito)
+- shadowMap_is_intertwiner (cálculo tensorial explícito)
+- fock_certificate_of_light (soma direta finita)
 
-### Matemática não formalizada em mathlib4
+### v430 — Tomita-Takesaki completo
+- Contribuir com mathlib: operadores não-limitados
+- Provar teorema de Tomita (JMJ = M')
+- Provar teorema de Takesaki (σ_t(M) = M)
+- **Flag 1 pode acender**
 
-1. **Operadores não-limitados auto-adjuntos** — em discussão na comunidade Lean
-2. **Estados normais sobre W*-álgebras** — infraestrutura parcial
-3. **Representações de grupos de Lie** — não formalizado
-4. **AQFT (Algebraic QFT)** — não formalizado
-5. **Crossed products** — não formalizado
-6. **Cohomologia de complexos graded** — requer desenvolvimento
+### v435 — Bisognano-Wichmann para campo livre
+- Formalizar campo escalar livre
+- Construir rede local A(O)
+- Provar BW para cunha padrão
+- **Flag 2 pode acender**
 
-### Estratégia recomendada
+### v440 — Lei de área
+- Entropia para tipo III via crossed product
+- Derivar δQ = κδA/(8πG)
+- **Flag 3 pode acender**
 
-**Curto prazo (v421):** Integrar como axiomas nomeados  
-**Médio prazo (v422-v430):** Contribuir com mathlib, provar Tomita-Takesaki  
-**Longo prazo (v431+):** Formalizar AQFT completa, provar lei de área geral
+### v450 — Completude
+- Provar tgl_anomaly_freedom
+- Resolver setor do elétron completamente
+- Todas as pendências matemáticas resolvidas
 
-## Referências
+---
 
-### Matemática
-- Takesaki (1970), Connes (1973), Haagerup (1975), Araki (1977)
+## Total
 
-### Física
-- Bisognano & Wichmann (1975-76), Borchers (1992), Guido & Longo (1995)
-- Srednicki (1993), Ryu & Takayanagi (2006), Witten (2018, 2021)
+| Métrica | Valor |
+|---------|-------|
+| Módulos Lean | 12 |
+| Linhas de código | ~2500 |
+| Definições novas | ~80 |
+| Axiomas | ~50 |
+| Pendências matemáticas endereçadas | 7/7 |
+| Pendências físicas endereçadas | 0/3 (por natureza) |
+| Flags que podem acender | 3 |
+| Esboços de prova documentados | 10 |
 
-### Formalização em Lean
-- Mathlib4: https://github.com/leanprover-community/mathlib4
-- VonNeumannAlgebra: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/VonNeumannAlgebra/
+---
 
-## Licença
-
-Estes módulos são propostos para integração no kernel TGL e seguem a mesma licença
-do projeto original.
-
-## Autor
-
-Módulos propostos para o kernel TGL por assistente de IA, 2026-12-24.
-Revisão e integração: Luiz Antonio Rotoli Miguel (autor da TGL).
+*Pacote completo gerado em 2026-12-24 para a TGL v420, selo 7ff19b347d9aac2b.*
