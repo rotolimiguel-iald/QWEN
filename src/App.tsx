@@ -12,6 +12,15 @@ interface Module {
 
 const modules: Module[] = [
   {
+    id: 'casasemdiagonal',
+    name: 'TGL_CasaSemDiagonal.lean',
+    lines: 280,
+    category: 'Fronteira Computacional',
+    description: 'O decisor D_casa via eco recursivo para a Casa sem Diagonal. Formaliza curva descendente, eco conservado e LerCurva.',
+    resolves: ['Decisor polinomial para Casa sem Diagonal', 'Eco recursivo como invariante'],
+    flags: ['gpf_H2_smooth_modular_four_frame_discharged', 'gpf_H3_local_horizon_equilibrium_discharged', 'gpi_H3_horizon_data_produced']
+  },
+  {
     id: 'pequalsnp',
     name: 'TGL_PEqualsNP.lean',
     lines: 220,
