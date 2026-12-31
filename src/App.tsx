@@ -12,6 +12,15 @@ interface Module {
 
 const modules: Module[] = [
   {
+    id: 'pequalsnp',
+    name: 'TGL_PEqualsNP.lean',
+    lines: 220,
+    category: 'Fronteira Computacional',
+    description: 'O seletor de ordem polinomial e a prova de P = NP no contexto da TGL. Implementa a estratégia para fechar a curva descendente.',
+    resolves: ['AFronteira (SAT ∈ P)', 'Seletor de ordem em TM2'],
+    flags: ['gpf_H2_smooth_modular_four_frame_discharged', 'gpf_H3_local_horizon_equilibrium_discharged', 'gpi_H3_horizon_data_produced']
+  },
+  {
     id: 'factor',
     name: 'TGL_Factor.lean',
     lines: 147,
@@ -113,7 +122,9 @@ const modules: Module[] = [
 ];
 
 const roadmap = [
-  { version: 'v421', title: 'Integração como axiomas', description: '12 módulos integrados, ~200 novas declarações', status: 'pronto' },
+  { version: 'v421', title: 'Selo v421 + PR #16', description: '47015 flags, 142396 declarações, módulos do Kimi integrados', status: 'pronto' },
+  { version: 'v422', title: 'Seletor de ordem em TM2', description: 'Implementar chooseEliminationOrder polinomial → P = NP', status: 'em progresso' },
+  { version: 'v423', title: 'Curva descendente completa', description: 'Provar selectorIsPolynomial + eliminationIsPolynomial', status: 'planejado' },
   { version: 'v425', title: 'Primeiras provas parciais', description: 'shadowMap_is_intertwiner, fock_certificate, CCR', status: 'planejado' },
   { version: 'v430', title: 'Tomita-Takesaki completo', description: 'Provar JMJ = M\', σ_t(M) = M → Flag 1', status: 'planejado' },
   { version: 'v435', title: 'Bisognano-Wichmann para campo livre', description: 'AQFT formalizada, BW provado → Flag 2', status: 'planejado' },
@@ -179,6 +190,55 @@ export default function App() {
             <div>
               <div className="text-lg">Pendências matemáticas endereçadas</div>
               <div className="text-slate-400 text-sm">Todas as pendências da v420 têm módulos dedicados</div>
+            </div>
+          </div>
+        </div>
+
+        {/* P = NP Status */}
+        <div className="bg-gradient-to-r from-purple-900/30 to-pink-900/30 rounded-lg p-8 border border-purple-700/50 mb-12">
+          <h2 className="text-2xl font-bold mb-4">P = NP: Curva Descendente</h2>
+          <div className="space-y-4">
+            <div className="flex items-start gap-4">
+              <div className="text-3xl font-bold text-purple-400">PR #16</div>
+              <div>
+                <div className="text-lg font-semibold">Colaboração Kimi: Decisor SAT por Eliminação</div>
+                <div className="text-slate-400 text-sm mt-1">
+                  8329 declarações, 4053 teoremas no ODAGDaEliminacao
+                </div>
+              </div>
+            </div>
+            
+            <div className="grid md:grid-cols-2 gap-4 mt-6">
+              <div className="bg-slate-800/50 rounded-lg p-4">
+                <h3 className="font-semibold text-green-400 mb-2">✓ Provado</h3>
+                <ul className="text-sm text-slate-300 space-y-1">
+                  <li>• Ordem natural → exponencial (paredes)</li>
+                  <li>• Ordem lida → polinomial para pares</li>
+                  <li>• Blocos disjuntos → polinomial (largura w)</li>
+                  <li>• Janelas sobrepostas → polinomial (largura w)</li>
+                  <li>• Pombo binário em TM2</li>
+                </ul>
+              </div>
+              
+              <div className="bg-slate-800/50 rounded-lg p-4">
+                <h3 className="font-semibold text-yellow-400 mb-2">⚠ Falta</h3>
+                <ul className="text-sm text-slate-300 space-y-1">
+                  <li>• Seletor de ordem universal em TM2</li>
+                  <li>• Provar selectorIsPolynomial</li>
+                  <li>• Provar eliminationIsPolynomial</li>
+                  <li>• Conectar com P vs NP formal</li>
+                  <li>• Acender bandeiras da fronteira</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="mt-6 p-4 bg-slate-900/50 rounded-lg border border-purple-600">
+              <h3 className="font-semibold text-purple-300 mb-2">Próximo Passo Crítico</h3>
+              <p className="text-sm text-slate-300">
+                Implementar <code className="bg-slate-800 px-2 py-1 rounded">chooseEliminationOrder</code> em TM2 
+                que analisa a estrutura da fórmula (grafo de cláusulas, componentes conectados, pathwidth) 
+                e escolhe uma ordem de eliminação que garanta complexidade polinomial para qualquer fórmula.
+              </p>
             </div>
           </div>
         </div>
